@@ -19,8 +19,20 @@ jobs:
         with:
           gradle-version: '8.7'
 
+      - name: Cek file zip
+        run: |
+          echo "File zip di repositori:"
+          ls -l *.zip
+          if [ "$(ls *.zip | wc -l)" -ne 1 ]; then
+            echo "::error::Harus ada tepat satu file .zip di repositori. Hapus yang lama."
+            exit 1
+          fi
+
       - name: Ekstrak proyek
-        run: unzip -q JendelaMelayang-AndroidStudio.zip
+        run: unzip -q -o ./*.zip
+
+      - name: Cek isi kode
+        run: grep -c "Pengaturan gelembung" JendelaMelayang/app/src/main/java/id/floatwin/app/MainActivity.kt
 
       - name: Build APK
         working-directory: JendelaMelayang
